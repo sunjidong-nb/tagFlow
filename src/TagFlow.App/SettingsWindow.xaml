@@ -1,0 +1,45 @@
+<Window x:Class="TagFlow.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置" Height="300" Width="460"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <CheckBox x:Name="ChkShellMenu" Grid.Row="0" Margin="0,0,0,4"
+                  Content="启用资源管理器右键菜单"
+                  FontSize="13" VerticalContentAlignment="Center"
+                  Foreground="{DynamicResource TextPrimaryBrush}"/>
+        <TextBlock Grid.Row="1" Margin="24,0,0,16" FontSize="11"
+                   Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"
+                   Text="在文件或文件夹右键菜单中提供「TagFlow 标签管理」入口。修改此项需要管理员权限，系统可能弹出用户账户控制提示。"/>
+
+        <CheckBox x:Name="ChkAutoStart" Grid.Row="2" Margin="0,0,0,8"
+                  Content="开机自动启动"
+                  FontSize="13" VerticalContentAlignment="Center"
+                  Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="保存" Style="{DynamicResource PrimaryButton}" Width="84"
+                    Margin="0,0,8,0" Click="Save_Click"/>
+            <Button Content="取消" Style="{DynamicResource GhostButton}" Width="84"
+                    Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
